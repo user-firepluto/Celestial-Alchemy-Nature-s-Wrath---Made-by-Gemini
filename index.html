@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Celestial Alchemy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+      
+      body {
+        font-family: 'Space Mono', monospace;
+        background-color: #050505;
+        color: #e4e4e7;
+        overflow: hidden;
+        margin: 0;
+        height: 100vh;
+        width: 100vw;
+      }
+
+      #root {
+        height: 100%;
+        width: 100%;
+        position: relative;
+        z-index: 1;
+        /* Strong CRT Glow, Blur, and Saturation */
+        filter: blur(0.7px) contrast(1.3) brightness(1.2) saturate(1.2);
+        /* Subtle wobble */
+        animation: screenJitter 4s infinite;
+      }
+
+      /* Scanlines */
+      .scanlines {
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          rgba(18, 16, 16, 0) 50%,
+          rgba(0, 0, 0, 0.5) 50%
+        );
+        background-size: 100% 4px;
+        z-index: 50;
+        pointer-events: none;
+        animation: scrollLines 8s linear infinite;
+      }
+
+      /* Vignette & Rounded Corners Illusion */
+      .vignette {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        pointer-events: none;
+        background: radial-gradient(
+          circle at center,
+          rgba(0,0,0,0) 50%,
+          rgba(0,0,0,0.5) 90%,
+          rgba(0,0,0,1) 120%
+        );
+        box-shadow: inset 0 0 100px rgba(0,0,0,0.9);
+      }
+
+      /* RGB Shift / Flicker */
+      .flicker-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 55;
+        pointer-events: none;
+        background: rgba(255, 255, 255, 0.03);
+        animation: flicker 0.15s infinite;
+        mix-blend-mode: overlay;
+      }
+
+      @keyframes scrollLines {
+        0% { background-position: 0 0; }
+        100% { background-position: 0 100%; }
+      }
+
+      @keyframes flicker {
+        0% { opacity: 0.9; }
+        5% { opacity: 0.8; }
+        10% { opacity: 0.9; }
+        15% { opacity: 1; }
+        50% { opacity: 0.9; }
+        60% { opacity: 0.85; }
+        70% { opacity: 0.95; }
+        80% { opacity: 1; }
+        90% { opacity: 0.9; }
+        100% { opacity: 0.95; }
+      }
+
+      @keyframes screenJitter {
+        0% { transform: scale(1.005) translateX(0); }
+        98% { transform: scale(1.005) translateX(0); }
+        99% { transform: scale(1.005) translateX(1px); }
+        100% { transform: scale(1.005) translateX(-1px); }
+      }
+
+      /* Retro Text Shadow for RGB Split Effect on UI */
+      h1, h2, button, span, div {
+        text-shadow: 1px 0 rgba(255,0,0,0.4), -1px 0 rgba(0,255,255,0.4);
+      }
+      
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.1",
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.32.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+    <div class="flicker-overlay"></div>
+  </body>
+</html>
